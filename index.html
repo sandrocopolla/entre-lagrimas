@@ -199,6 +199,13 @@ footer{padding:28px max(5vw,18px) 36px;color:var(--soft);font-size:14.5px;text-a
 .ov.night .cap{transition:opacity 2.5s;min-height:7em}.ov.night .cap cite{font-size:16px;margin-top:12px;color:#8f8b7d}
 #ntVerse{font-family:var(--serif);font-size:23px;line-height:1.35;margin:0}#ntVerse cite{color:#8f8b7d;font-family:"Nunito Sans",sans-serif}
 .ov.night.dim .cap{color:#7d796c}
+/* toque nos lados da tela, como nos stories */
+.dica,.vz{display:none}.lesson>p.dica{font:400 14.5px/1.5 "Nunito Sans",sans-serif}
+.passa{animation:passa .28s ease-out}.passa.volta{--de:-22px}@keyframes passa{from{opacity:.25;transform:translateX(var(--de,22px))}}
+@media(max-width:960px){.det,#lamForm{-webkit-tap-highlight-color:transparent}.dica{display:block;text-align:center;font-size:14.5px;color:var(--soft);margin:14px 0 0}.lam .dica{color:inherit;opacity:.8}
+.vw.cheio .vz{display:grid;align-items:center;position:absolute;top:76px;bottom:calc(120px + env(safe-area-inset-bottom));width:28%;min-height:0;padding:0 2px;border-radius:0;background:none;color:#fff;-webkit-tap-highlight-color:transparent}
+.vz.a{left:0;justify-content:start}.vz.p{right:0;justify-content:end}.vz .i{width:38px;height:38px;filter:drop-shadow(0 1px 5px #000);opacity:0;animation:vz 2.6s ease-out}.vz:focus-visible .i{opacity:1}}
+@keyframes vz{0%,65%{opacity:.9}100%{opacity:0}}
 /* no celular, o vídeo abre em tela cheia ao tocar */
 .vfim{display:none}
 @media(max-width:960px){body.reel{overflow:hidden}body.reel .vw.cheio{position:fixed;inset:0;z-index:999;width:auto;min-width:0;margin:0;border-radius:0;aspect-ratio:auto;background:#0d120a;padding-bottom:env(safe-area-inset-bottom)}
@@ -316,6 +323,7 @@ footer{padding:28px max(5vw,18px) 36px;color:var(--soft);font-size:14.5px;text-a
           <div class="st" data-st="3"><h2>Peça</h2><p>Peça consolo, força para hoje, paz, alguém para estar perto.</p><blockquote><p>Pai, eu te peço…</p></blockquote></div>
           <div class="st" data-st="4"><h2>Escolha confiar</h2><p>“Eu, porém, confio em teu amor” (Sl 13.5). Lembre algo verdadeiro sobre quem Deus é.</p><blockquote><p>Ainda assim, eu confio que…</p></blockquote></div>
         <div class="acts"><button type="button" class="ghost" id="lamBack">Voltar</button><button type="button" id="lamNext">Continuar</button><button type="button" id="lamEnd">Amém</button></div>
+        <p class="dica">Toque nos lados da tela para passar</p>
         <p class="muted" id="lamMsg" role="status" style="margin:10px 0 0"></p>
       </div>
       <div class="saved">
@@ -629,6 +637,12 @@ function fechaVideo(){
   w.classList.remove('cheio','on');w.querySelector('video').controls=false;
 }
 addEventListener('hashchange',fechaVideo);
+// troca de vídeo sem sair da tela cheia; tudo no mesmo toque, para o iPhone deixar tocar com som
+function outroVideo(i){
+  document.querySelector('#lesson video').pause();fechaVideo();
+  history.replaceState(null,'','#aprender/'+(i+1));openLesson(i);scrollTo(0,0);
+  document.querySelector('#lesson .vplay').click();
+}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('reel')){document.querySelector('.vw.cheio video')?.pause();fechaVideo()}});
 function drawLesson(){
   const l=LESSONS[cur],d=doneSet().has(cur),key=cur+':'+d;
@@ -636,16 +650,18 @@ function drawLesson(){
   const mk=$('markDone');
   if(drawn.split(':')[0]===String(cur)&&mk){drawn=key;mk.className=d?'ghost':'';mk.textContent=d?'Concluído':'Marcar como concluído';return}
   drawn=key;
-  $('lesson').innerHTML=`<div class="vw"><video class="dv" playsinline preload="none" poster="video/capa/${cur+1}.jpg" src="${l.video}"></video><button type="button" class="vplay" aria-label="Assistir: ${esc(l.t)}"><b>${ic('play','i f')}</b></button><button type="button" class="vfim" aria-label="Fechar o vídeo">${ic('x')}</button></div>
+  $('lesson').innerHTML=`<div class="vw"><video class="dv" playsinline preload="none" poster="video/capa/${cur+1}.jpg" src="${l.video}"></video><button type="button" class="vplay" aria-label="Assistir: ${esc(l.t)}"><b>${ic('play','i f')}</b></button><button type="button" class="vfim" aria-label="Fechar o vídeo">${ic('x')}</button><button type="button" class="vz a" aria-label="${cur?'Devocional anterior':'Recomeçar o vídeo'}">${ic('chevron-left')}</button><button type="button" class="vz p" aria-label="${cur<LESSONS.length-1?'Próximo devocional':'Fechar o vídeo'}">${ic('chevron-right')}</button></div>
   <p class="eye">Devocional ${cur+1} de ${LESSONS.length} · ${dur(l.m)}</p><h2>${esc(l.t)}</h2>
   <blockquote><p>${asp(l.v[0])}</p><cite>${esc(l.v[1])}</cite></blockquote>
   <details class="tx"><summary>Ler o texto${ic('chevron-down','i v')}</summary>${l.s.map(p=>`<p>${esc(p)}</p>`).join('')}</details>
   <div class="q"><strong>Para levar no coração</strong><p>${esc(l.q)}</p></div>
   <div class="acts"><button type="button" id="markDone" ${d?'class="ghost"':''}>${d?'Concluído':'Marcar como concluído'}</button>
-   ${cur<LESSONS.length-1?'<button type="button" class="ghost" id="nextL">Próximo devocional</button>':''}</div>`;
+   ${cur<LESSONS.length-1?'<button type="button" class="ghost" id="nextL">Próximo devocional</button>':''}</div><p class="dica">Toque nos lados da tela para passar</p>`;
   const vw=$('lesson').querySelector('.vw'),v=vw.querySelector('video');
   vw.querySelector('.vplay').onclick=()=>{if(matchMedia('(max-width:960px)').matches){vw.classList.add('cheio');document.body.classList.add('reel')}v.play().catch(()=>{})};
   vw.querySelector('.vfim').onclick=()=>{v.pause();fechaVideo()};
+  vw.querySelector('.vz.a').onclick=()=>{if(cur)outroVideo(cur-1);else v.currentTime=0};
+  vw.querySelector('.vz.p').onclick=()=>{if(cur<LESSONS.length-1)outroVideo(cur+1);else{v.pause();fechaVideo()}};
   v.onplay=()=>{vw.classList.add('on');v.controls=true};
   v.onended=()=>{fechaVideo();vw.classList.remove('on');v.controls=false;v.currentTime=0};
   v.onerror=()=>{fechaVideo();vw.classList.remove('on');if(!vw.nextElementSibling.matches('.semnet'))vw.insertAdjacentHTML('afterend','<p class="semnet muted">Sem internet para o vídeo agora. O texto está logo abaixo.</p>')};
@@ -728,7 +744,7 @@ function drawDay(){
   <p class="pray"><strong>Ore comigo</strong>${esc(x.o)}</p>
   <div class="acts">
    <button type="button" id="dayDone" ${done?'class="ghost"':''}>${done?'Dia concluído':'Concluir o dia'}</button>
-   ${i<29?'<button type="button" class="ghost" id="dayNext">Próximo dia</button>':''}</div>`;
+   ${i<29?'<button type="button" class="ghost" id="dayNext">Próximo dia</button>':''}</div><p class="dica">Toque nos lados da tela para passar</p>`;
   const src='audio/trilha/dia'+String(i+1).padStart(2,'0')+'-v2.mp3';
   if(dayAud.dataset.src!==src){dayAud.pause();dayAud.dataset.src=src;dayAud.src=src}
   $('dayListen').appendChild(dayPl);
@@ -790,6 +806,24 @@ $('lamNext').onclick=()=>{lamGo(lst+1);if(lst===4)$('lamEnd').focus()};$('lamBac
 $('lamEnd').onclick=()=>{lamGo(1);$('lamMsg').textContent='O Senhor ouviu você. Volte sempre que precisar.'};lamGo(1);
 $('lams').onclick=e=>{const b=e.target.closest('button[data-del]');if(!b)return;
   if(b.dataset.sure)del(b.dataset.del);else{b.dataset.sure=1;b.textContent='Confirmar apagar'}};
+
+/* ---------- toque como nos stories ---------- */
+// toque simples à esquerda volta, à direita avança. Botões, links, vídeo e áudio continuam com a função deles.
+function toque(el,esq,dir,ir){
+  let t0=0;el.addEventListener('pointerdown',()=>{t0=performance.now()},{passive:true});
+  el.addEventListener('click',e=>{
+    if(!matchMedia('(max-width:960px)').matches||performance.now()-t0>450||String(getSelection()))return;
+    if(e.target.closest('a,button,input,label,summary,audio,.vw,.listen'))return;
+    const k=e.clientX/innerWidth,d=k<esq?-1:k>=dir?1:0;
+    if(!d||!ir(d))return;
+    el.classList.remove('passa','volta');void el.offsetWidth;el.classList.add('passa');el.classList.toggle('volta',d<0);
+  });
+  el.addEventListener('animationend',e=>{if(e.target===el)el.classList.remove('passa','volta')});
+}
+toque($('lamForm'),1/3,1/3,d=>{const n=lst+d;if(n<1||n>4)return false;lamGo(n);return true});
+// nas páginas de leitura o meio fica livre, para um toque sem querer não trocar de página
+toque($('lesson').parentElement,.3,.7,d=>{const n=cur+d;if(!LESSONS[n])return false;goTo('aprender/'+(n+1));return true});
+toque($('day').parentElement,.3,.7,d=>{const n=dcur+d;if(!DAYS[n])return false;goTo('trilha/'+(n+1));return true});
 
 /* ---------- Salmo 23 ---------- */
 
