@@ -1,6 +1,6 @@
 // Entre Lágrimas: funciona sem internet depois da primeira visita.
 // Ao mudar algo no app, aumente a versão abaixo para os aparelhos baixarem a nova.
-const V = 'el-v21';
+const V = 'el-v22';
 // Vídeos, áudios, imagens: não muda com a versão, para ninguém ter de baixar tudo de novo.
 // Se trocar o conteúdo de um desses arquivos, dê a ele um nome novo.
 const M = 'el-midia-1';
@@ -25,6 +25,8 @@ self.addEventListener('fetch', e => {
   const u = new URL(r.url);
   if (u.origin !== location.origin) return;
   if (u.pathname.endsWith('.mp4')) { e.respondWith(video(r)); return; }
+  // áudios de perdas e das trilhas sensíveis: nunca são guardados ao ouvir, para não deixar rastro
+  if (/\/audio\/(perdas|t)\//.test(u.pathname)) { e.respondWith(discreto(r)); return; }
   if (r.headers.has('range') && u.pathname.includes('/audio/')) { e.respondWith(audioRange(r)); return; }
   if (r.headers.has('range')) return;
   if (r.mode === 'navigate') {
@@ -57,6 +59,10 @@ async function audioRange(r) {
     } catch (err) { return Response.error(); }
   }
   return pedaco(r, full);
+}
+async function discreto(r) {
+  const full = await caches.match(new Request(r.url));
+  return full ? pedaco(r, full) : fetch(r, { cache: 'no-store' });
 }
 // vídeo: da cópia baixada em "Usar sem internet"; sem ela, direto da rede
 async function video(r) {
