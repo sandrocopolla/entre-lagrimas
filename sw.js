@@ -1,6 +1,6 @@
 // Entre Lágrimas: funciona sem internet depois da primeira visita.
 // Ao mudar algo no app, aumente a versão abaixo para os aparelhos baixarem a nova.
-const V = 'el-v27';
+const V = 'el-v28';
 // Vídeos, áudios, imagens: não muda com a versão, para ninguém ter de baixar tudo de novo.
 // Se trocar o conteúdo de um desses arquivos, dê a ele um nome novo.
 const M = 'el-midia-1';
