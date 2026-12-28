@@ -17,4 +17,5 @@
 ## Trilhas
 - Sempre 30 dias, em texto e em áudio, com a voz do autor.
 - Áudio: voz o mais original possível, sem eco nem efeito (só ajuste de volume), e sempre com música de fundo.
+- Tom de voz: normal, de conversa. Nunca sussurrado nem sensual: ao gravar, não usar marcações como `[softly]` ou `[slowly]`; as pausas entram na montagem.
 - Ao mudar algo, aumentar `V` em `sw.js`.
