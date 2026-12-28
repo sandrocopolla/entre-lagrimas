@@ -1,6 +1,6 @@
 // Entre Lágrimas: funciona sem internet depois da primeira visita.
 // Ao mudar algo no app, aumente a versão abaixo para os aparelhos baixarem a nova.
-const V = 'el-v16';
+const V = 'el-v17';
 // Vídeos, áudios, imagens: não muda com a versão, para ninguém ter de baixar tudo de novo.
 // Se trocar o conteúdo de um desses arquivos, dê a ele um nome novo.
 const M = 'el-midia-1';
@@ -9,7 +9,7 @@ const SHELL = [
   'fonts/fraunces.woff2', 'fonts/nunito-sans.woff2', 'fonts/literata.woff2',
   'img/manha.jpg', 'img/tarde.jpg', 'img/ocaso.jpg', 'img/noite.jpg',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
-  // SOS (Impacto): sempre disponível, mesmo offline
+  // Socorro agora: sempre disponível, mesmo offline
   'audio/1-acolher.mp3', 'audio/2-sentir.mp3', 'audio/3-organizar.mp3', 'audio/4-orar.mp3',
   'audio/inspire.mp3', 'audio/segure.mp3', 'audio/solte.mp3', 'audio/fundo.mp3'
 ];
