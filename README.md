@@ -4,7 +4,7 @@ Um espaço cristão para acolher quem chora e ensinar sobre o luto à luz da Bí
 
 ## O que tem no app
 
-- **Socorro agora**: áudio guiado de respiração e oração para o momento da notícia.
+- **Respire**: áudio guiado de respiração e oração para o momento da notícia.
 - **Suas lágrimas**: acolhimento para cada tipo de perda, com áudio.
 - **Devocionais**: 20 vídeos curtos na vertical (9:16), com narração, legenda, música suave e o texto para ler.
 - **Orar**: roteiro de lamento inspirado nos Salmos. Sem campos para escrever.
