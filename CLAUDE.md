@@ -16,4 +16,5 @@
 
 ## Trilhas
 - Sempre 30 dias, em texto e em áudio, com a voz do autor.
+- Áudio: voz o mais original possível, sem eco nem efeito (só ajuste de volume), e sempre com música de fundo.
 - Ao mudar algo, aumentar `V` em `sw.js`.

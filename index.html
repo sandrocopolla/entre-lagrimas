@@ -954,6 +954,11 @@ const cMem=Object.fromEntries(Object.keys(CAM).map(t=>[t,new Set()]));
 const cFeitos=t=>cMem[t];
 const RISCO=`<h3>Antes de tudo</h3><p style="margin:0 0 8px">Se você pensa em morrer, não fique só. Ligue <a class="calln" href="tel:192" aria-label="Ligar para 192, SAMU">192 (SAMU)</a>, vá a um pronto-socorro e chame alguém agora.</p><p style="margin:0">Depressão é doença e tem tratamento. Esta trilha acompanha o cuidado médico, não o substitui.</p>`;
 let ctr='separacao',cdia=0,cdrawn='';
+// áudio dos dias: nome neutro e nada guardado ao ouvir (ver sw.js)
+const camMp3=(t,n)=>`audio/t/${'abcd'[['separacao','traicao','depressao','solidao'].indexOf(t)]}${String(n).padStart(2,'0')}.mp3`;
+const camAud=document.createElement('audio');camAud.preload='none';
+const camPl=player(camAud,'Ouvir o dia');
+addEventListener('hashchange',()=>camAud.pause());
 function drawCam(){
   const C=CAM[ctr],d=cMem[ctr],i=cdia,x=C.d[i],done=d.has(i);
   $('cT').textContent=C.t;$('cRisco').hidden=!C.risco;$('cRisco').innerHTML=RISCO;$('cViol').hidden=!!C.risco||ctr==='solidao';$('cBack').href='#'+ctr;
@@ -961,11 +966,15 @@ function drawCam(){
   $('cDays').innerHTML=C.d.map((y,n)=>(n%7===0&&C.w[n/7]?`<div class="wk"><strong>${C.w[n/7]}</strong></div>`:'')+`<button type="button" data-i="${n}" class="${d.has(n)?'done':''}" ${n===i?'aria-current="true"':''} aria-label="Dia ${n+1}: ${esc(y.t)}${d.has(n)?', concluído':''}">${d.has(n)?ic('check'):n+1}</button>`).join('');
   const key=ctr+i+done;if(key===cdrawn)return;cdrawn=key;
   $('cDay').innerHTML=`<p class="eye">Dia ${i+1} de ${C.d.length}</p><h2>${esc(x.t)}</h2>
+  <div id="cListen"></div>
   <blockquote><p>${asp(x.v[0])}</p><cite>${esc(x.v[1])}</cite></blockquote><p>${esc(x.r)}</p>
   <div class="step"><strong>Passo de hoje</strong><p>${tel(esc(x.a))}</p></div>
   <div class="q"><strong>Para pensar diante de Deus</strong><p>${esc(x.q)}</p></div>
   <p class="pray"><strong>Ore comigo</strong>${esc(x.o)}</p>
   <div class="acts"><button type="button" id="cDone" ${done?'class="ghost"':''}>${done?'Dia concluído':'Concluir o dia'}</button>${i<C.d.length-1?'<button type="button" class="ghost" id="cNext">Próximo dia</button>':'<a class="btnl gh" href="#aprender">Ver os devocionais</a>'}</div>${C.risco?'<p class="small muted" style="margin-top:20px;font-family:inherit">Pensa em morrer? Ligue <a href="tel:192">192 (SAMU)</a> agora e chame alguém. <a href="#ajuda">Mais ajuda</a></p>':''}<p class="dica">Toque nos lados da tela para passar</p>`;
+  const src=camMp3(ctr,i+1);
+  if(camAud.dataset.src!==src){camAud.pause();camAud.dataset.src=src;camAud.src=src}
+  $('cListen').appendChild(camPl);
 }
 $('cDays').onclick=e=>{const b=e.target.closest('button');if(b)goTo(ctr+'/'+(+b.dataset.i+1))};
 $('cDay').onclick=e=>{
@@ -1237,7 +1246,7 @@ route();render();desce();abre();
 
 /* ---------- usar sem internet ---------- */
 const nn=(n,f)=>Array.from({length:n},(_,i)=>f(i+1));
-const MIDIA=[...LESSONS.map(x=>x.video),...nn(20,i=>`video/mini/${i}.jpg`),...nn(20,i=>`video/capa/${i}.jpg`),...nn(30,trilhaMp3),...LOSSES.map(x=>`audio/perdas/${x.id}.mp3`),'audio/noite-oracao.mp3','audio/chuva.mp3','audio/foco.mp3'];
+const MIDIA=[...LESSONS.map(x=>x.video),...nn(20,i=>`video/mini/${i}.jpg`),...nn(20,i=>`video/capa/${i}.jpg`),...nn(30,trilhaMp3),...LOSSES.map(x=>`audio/perdas/${x.id}.mp3`),...Object.keys(CAM).flatMap(t=>nn(30,n=>camMp3(t,n))),'audio/noite-oracao.mp3','audio/chuva.mp3','audio/foco.mp3'];
 const CM='el-midia-1';let baixando=false;
 async function offline(){
   if(!('caches' in window)||!('serviceWorker' in navigator)||window.Capacitor)return;
@@ -1267,7 +1276,7 @@ async function offline(){
   };
 }
 offline().catch(()=>{});
-window.ocupado=()=>baixando||[lossAud,dayAud,nSnd,nVoz,au,bg,...document.querySelectorAll('video')].some(m=>!m.paused)||[...document.querySelectorAll('.ov')].some(o=>!o.hidden);
+window.ocupado=()=>baixando||[lossAud,dayAud,camAud,nSnd,nVoz,au,bg,...document.querySelectorAll('video')].some(m=>!m.paused)||[...document.querySelectorAll('.ov')].some(o=>!o.hidden);
 }
 </script>
 <script>
