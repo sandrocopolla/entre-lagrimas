@@ -10,7 +10,7 @@ Um espaço cristão para acolher quem chora e ensinar sobre o luto à luz da Bí
 - **Orar**: roteiro de lamento inspirado nos Salmos. Sem campos para escrever.
 - **Toque como nos stories** (no celular): em Orar, nos devocionais e nos 30 dias, tocar à esquerda volta e à direita avança. Vale também no vídeo em tela cheia.
 - **30 dias**: um passo por dia, em texto e áudio.
-- **Trilhas de separação e de traição**: 14 dias cada, em texto (ainda sem áudio).
+- **Trilhas de separação e de traição**: 30 dias cada, em texto (ainda sem áudio).
 - **Depois dos 30 dias**: mensagens para 2, 3, 6 e 12 meses, com aviso na tela Hoje e, se a pessoa quiser, na agenda.
 - **Datas difíceis**: aniversários, Natal, Dia das Mães e outros. Aviso na tela Hoje uma semana antes.
 - **Lembrete diário**: cria um evento na agenda do celular, com o título neutro "Um momento de calma".
