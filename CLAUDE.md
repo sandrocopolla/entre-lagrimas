@@ -10,6 +10,7 @@
 - Orar e tratar andam juntos: nunca sugerir parar remédio ou tratamento.
 - Sem velas, cartas ou fala aos mortos, "virou anjo", imagens de Jesus ou de rostos. Bíblia na NVI. Não atribuir frase a um autor sem conferir a fonte.
 - Não indicar o CVV nem serviços de outra religião. Emergência: 192 e 190.
+- Nunca escrever só "procure um médico": a dor não é uma doença. Dizer "procure ajuda profissional, de um psicólogo, terapeuta ou psiquiatra, e também um pastor para orientar você".
 
 ## Privacidade
 - Nada que revele a dor da pessoa pode ser gravado ou enviado: nem progresso das trilhas sensíveis, nem datas, nem cópia avulsa de áudio. Arquivos dessas trilhas têm nomes neutros (`audio/t/`).
@@ -17,5 +18,5 @@
 ## Trilhas
 - Sempre 30 dias, em texto e em áudio, com a voz do autor.
 - Áudio: voz o mais original possível, sem eco nem efeito (só ajuste de volume), e sempre com música de fundo.
-- Tom de voz: normal, de conversa. Nunca sussurrado nem sensual: ao gravar, não usar marcações como `[softly]` ou `[slowly]`; as pausas entram na montagem.
+- Tom de voz: normal, de conversa. Nunca sussurrado nem sensual: ao gravar, não usar marcações como `[softly]` ou `[slowly]`; nem `[reverent]`, nem `[pause]`; as pausas entram na montagem. Vale também para o "Ore comigo". A oração da Noite pode ser mais suave, nunca sussurrada.
 - Ao mudar algo, aumentar `V` em `sw.js`.
