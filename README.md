@@ -17,6 +17,7 @@ Um espaço cristão para acolher quem chora e ensinar sobre o luto à luz da Bí
 - **Buscar, Favoritos, Compartilhar e tamanho da letra.**
 - **Para igrejas**: roteiro de 8 encontros em grupo, para imprimir ou compartilhar.
 - **Pedido de oração**: abre o e-mail da pessoa para enviar um pedido a hoopterapia@gmail.com.
+- **O último passo** (`#continuar`): no fim das cinco trilhas, diz que o app não substitui pastor, psicólogo, psiquiatra ou terapeuta, mostra como procurar ajuda e termina com o convite do evangelho.
 - **Testemunho e apoio**: a pessoa pode enviar um testemunho por e-mail; em Mais, “Como apoiar este projeto” (`#apoiar`) convida a orar, compartilhar ou escrever para contribuir. O app não recebe pagamento.
 - **Noite**: tela escura, versículos lentos e som (música, chuva ou focus) que desliga sozinho.
 - **Ajuda**: igreja local, contatos de emergência e orientações.

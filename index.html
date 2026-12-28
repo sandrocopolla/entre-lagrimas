@@ -153,7 +153,7 @@ section.view{display:none}section.view.on{display:block;animation:surge .35s eas
 .lam blockquote{margin:26px 0 0;padding:0}.lam blockquote p{font:400 calc(27px*var(--fs))/1.3 var(--serif);color:#fbdcc0}
 .lam .muted{color:#e6e0d4}.lam button{background:#fffdf7;color:#2a2c22}.lam button.ghost{background:#ffffff1c;color:#fff;box-shadow:none}
 .pd{display:flex;gap:6px;margin-bottom:14px}.pd i{flex:1;height:4px;border-radius:5px;background:#ffffff40;transition:background .4s}.pd i.on{background:#fbdcc0}
-#v-apoiar .card{margin:0 0 20px}#v-apoiar .card p:last-child{margin-bottom:0}#v-apoiar .card p.small{margin:16px 0 0}
+#v-continuar .tips+h3{margin-top:26px}#v-apoiar .card,#v-continuar .card{margin:0 0 20px}#v-apoiar .card p:last-child{margin-bottom:0}#v-apoiar .card p.small{margin:16px 0 0}
 .pedido .o{width:48px;height:48px;border-radius:50%;background:var(--olbg);color:var(--ol);display:grid;place-items:center;margin-bottom:14px}.pedido p.small{margin:16px 0 0}
 .list{display:grid;gap:14px;margin-top:14px}.entry{background:var(--card);border-radius:18px;padding:16px 20px}
 .entry .meta{font-size:calc(14px*var(--fs));color:var(--soft);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -372,7 +372,7 @@ main,.ov{font-size:calc(17px*var(--fs))}
     <h1>Os primeiros 30 dias</h1>
     <div class="seg"><a href="#aprender">Vídeos</a><a href="#trilha" aria-current="page">Trilhas</a></div>
     <nav class="tris" aria-label="Escolha a trilha"><a href="#trilha" aria-current="page">Morte de alguém querido</a><a href="#separacao">Separação</a><a href="#traicao">Traição</a><a href="#solidao">Solidão</a><a href="#depressao">Depressão</a></nav>
-    <p class="intro">Um passo por dia, em cinco minutos. Se perder um dia, tudo bem. Para as demais perdas, veja <a href="#perdas">Suas lágrimas</a>.</p>
+    <p class="intro">Um passo por dia, em cinco minutos. Se perder um dia, tudo bem. Para as demais perdas, veja <a href="#perdas">Suas lágrimas</a>. O app acolhe no começo e <a href="#continuar">não substitui o pastor, o psicólogo nem o médico</a>.</p>
     <div class="path">
       <div>
         <div class="muted" id="trTxt"></div>
@@ -380,7 +380,7 @@ main,.ov{font-size:calc(17px*var(--fs))}
         <a class="btnl" id="trGo" href="#trilha/1"></a>
         <div class="days" id="days"></div>
         <p id="trStartBox" style="margin-top:16px"></p>
-    <div class="menu"><a href="#cartas"><span class="o"><svg class="i" aria-hidden="true"><use href="#i-mail-open"/></svg></span><span><strong>Depois dos 30 dias</strong>Mensagens para 2, 3, 6 e 12 meses</span><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></a><a href="#lembrete"><span class="o"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg></span><span><strong>Lembrete diário</strong>Na agenda do seu celular</span><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></div>
+    <div class="menu"><a href="#continuar"><span class="o c"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span><span><strong>O último passo da trilha</strong>Quem pode caminhar com você daqui para a frente</span><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></a><a href="#cartas"><span class="o"><svg class="i" aria-hidden="true"><use href="#i-mail-open"/></svg></span><span><strong>Depois dos 30 dias</strong>Mensagens para 2, 3, 6 e 12 meses</span><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></a><a href="#lembrete"><span class="o"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg></span><span><strong>Lembrete diário</strong>Na agenda do seu celular</span><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></div>
       </div>
       <div class="det"><a class="back" href="#trilha"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg>Todos os dias</a><article class="card day lesson" id="day"></article></div>
     </div>
@@ -392,11 +392,12 @@ main,.ov{font-size:calc(17px*var(--fs))}
   <h1 id="cT"></h1>
   <div class="seg"><a href="#aprender">Vídeos</a><a href="#trilha" aria-current="page">Trilhas</a></div>
   <nav class="tris" id="cTris" aria-label="Escolha a trilha"><a href="#trilha">Morte de alguém querido</a><a href="#separacao">Separação</a><a href="#traicao">Traição</a><a href="#solidao">Solidão</a><a href="#depressao">Depressão</a></nav>
-  <p class="intro">Um passo curto por dia, durante 30 dias. Se perder um dia, tudo bem.</p>
+  <p class="intro">Um passo curto por dia, durante 30 dias. Se perder um dia, tudo bem. O app acolhe no começo e <a href="#continuar">não substitui o pastor, o psicólogo nem o médico</a>.</p>
   <div class="path"><div>
     <div class="safe" id="cRisco" role="note" hidden></div>
     <p class="small muted" id="cViol">Há ameaça, agressão ou controle? Primeiro, <a href="#perdas/violencia">a sua segurança</a>.</p>
     <div class="days" id="cDays"></div>
+    <div class="menu" style="margin:20px 0 0"><a href="#continuar"><span class="o c"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span><span><strong>O último passo da trilha</strong>Quem pode caminhar com você daqui para a frente</span><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></div>
     <p class="small muted" style="margin-top:20px">Para proteger você, o app não grava esta trilha. As marcas somem quando ele é fechado: guarde de cabeça o número do dia.</p>
   </div><div class="det"><a class="back" id="cBack" href="#separacao"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg>Todos os dias</a><article class="card day lesson" id="cDay"></article></div></div>
 </div></div></section>
@@ -448,6 +449,40 @@ main,.ov{font-size:calc(17px*var(--fs))}
     <p class="muted small">hoopterapia@gmail.com</p></div>
   <p class="muted">Contribua só se quiser e puder, “não com pesar ou por obrigação, pois Deus ama quem dá com alegria” (2Co 9.7). Se você está passando por um momento difícil, receba este cuidado sem se preocupar com isso.</p>
 </div></div></section>
+<!-- ÚLTIMO PASSO DAS TRILHAS -->
+<section class="view" id="v-continuar"><div class="band"><div class="wrap" style="max-width:760px">
+  <a class="back" id="uBack" href="#trilha" style="display:inline-flex"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg>Voltar à trilha</a>
+  <h1>Você não precisa seguir sozinho</h1>
+  <p class="intro">Este app foi feito para acolher você nos primeiros 30 dias. Ele é só uma ajuda para o começo e não substitui o pastor, o psicólogo nem o médico. Daqui para a frente, tenha pessoas ao seu lado.</p>
+  <div class="card"><h2>Quem pode ajudar</h2>
+    <h3>Um pastor e uma igreja bíblica</h3><p>Comece por aqui. O pastor ouve, ora, abre a Palavra e caminha com você. A igreja é a família que Deus dá para levarmos “os fardos pesados uns dos outros” (Gl 6.2). <a href="#ajuda">Como reconhecer uma igreja bíblica</a></p>
+    <h3>Um psicólogo</h3><p>Ele ouve com preparo e ajuda você a entender o que sente e a atravessar este tempo.</p>
+    <h3>Um psiquiatra</h3><p>É o médico que cuida da saúde mental. Ele avalia e, se for preciso, receita remédio. Tomar remédio não é falta de fé. Não comece nem pare um remédio por conta própria.</p>
+    <h3>Um terapeuta ou um psicanalista</h3><p>Eles também oferecem um espaço regular de escuta. Pergunte sobre a formação e a experiência de quem vai atender você.</p>
+    <p style="margin:18px 0 0"><strong>Se o dinheiro está curto:</strong> procure o posto de saúde ou o CAPS da sua cidade, que atendem de graça pelo SUS. Muitas faculdades de psicologia também atendem de graça ou por um valor pequeno.</p></div>
+  <div class="card"><h2>Não espere para procurar</h2>
+    <div class="tips yes"><div><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Se a tristeza impede você de dormir, comer, trabalhar ou cuidar da família.</div><div><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Se você se afastou de todos ou perdeu o interesse por tudo.</div><div><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Se está usando bebida, remédio ou outra coisa para não sentir.</div></div>
+    <p style="margin:18px 0 0">Se você pensa em morrer, não espere uma consulta. Ligue agora <a href="tel:192">192 (SAMU)</a> e chame alguém para ficar com você. Se há violência, ligue <a href="tel:190">190</a> ou <a href="tel:180">180</a>.</p></div>
+  <div class="card lesson"><h2>Entregue a sua vida a Jesus</h2>
+    <blockquote><p>“Venham a mim, todos os que estão cansados e sobrecarregados, e eu lhes darei descanso.”</p><cite>Mateus 11.28</cite></blockquote>
+    <p>Um bom profissional e uma igreja amiga são cuidado de Deus. Mas a nossa maior necessidade só Jesus pode suprir.</p>
+    <p>A Bíblia diz que todos nós pecamos e nos afastamos de Deus. Isso não quer dizer que a sua dor seja um castigo. É a verdade sobre todos nós, também sobre quem escreve estas palavras. E ninguém consegue voltar a Deus pelo próprio esforço.</p>
+    <p>Por isso, Deus enviou o seu Filho. Jesus viveu sem pecado, morreu na cruz no lugar de pecadores e ressuscitou. Quem se arrepende e confia nele é perdoado e recebido por Deus como filho. É presente, não pagamento.</p>
+    <p>Jesus não prometeu uma vida sem lágrimas. Ele prometeu estar com os seus todos os dias (Mt 28.20). Pelo seu Espírito, ele os consola no meio da dor. E um dia enxugará dos olhos deles toda lágrima (Ap 21.4).</p>
+    <p>Você já confiou a sua vida a ele? Se ainda não, venha hoje, do jeito que está. Ele disse: “Quem vier a mim eu jamais rejeitarei” (João 6.37).</p>
+    <p>Não são as palavras de uma oração que salvam. Quem salva é Cristo. Se este é o desejo sincero do seu coração, fale com ele:</p>
+    <p class="pray" style="white-space:pre-line"><strong>Ore comigo</strong>Senhor Jesus, eu venho a ti cansado e ferido, sem nada para oferecer.
+Eu reconheço que pequei contra Deus. Quis conduzir a minha vida longe de ti. Eu me arrependo. Perdoa-me.
+Eu creio que tu és o Filho de Deus, que morreste na cruz pelos meus pecados e ressuscitaste. Não confio no que eu fiz, nem na força da minha fé. Confio em ti.
+Recebe a minha vida: o meu passado, a minha dor, os dias que ainda não conheço. Sê o meu Salvador e o meu Senhor.
+Dá-me o teu Espírito. Consola-me quando eu chorar e ensina-me a te seguir, também nos dias em que eu não sentir nada. Leva-me a uma igreja onde eu possa ouvir a tua Palavra e caminhar com o teu povo.
+A quem mais eu iria? Só tu tens as palavras de vida eterna. Amém.</p>
+    <h3>Se você orou assim</h3>
+    <div class="tips yes"><div><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Conte a um pastor ainda esta semana e peça que ele caminhe com você.</div><div><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Vá ao culto no próximo domingo, mesmo sem vontade, e converse sobre o batismo.</div><div><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Comece a ler o Evangelho de João, um pedaço por dia, e responda a Deus em oração.</div></div>
+    <h3>Se você já é de Cristo</h3><p>Volte para ele hoje com tudo o que ainda pesa. Quem salvou você não soltou a sua mão, e continua sendo o seu consolo nos dias que virão.</p>
+    <div class="acts"><a class="btnl" href="mailto:hoopterapia@gmail.com?subject=Quero%20falar%20sobre%20Jesus">Escrever para nós</a><button type="button" class="ghost" data-copy="hoopterapia@gmail.com">Copiar o e-mail</button></div>
+    <p class="muted small" style="margin:16px 0 0">hoopterapia@gmail.com<br>Não é um atendimento de emergência.</p></div>
+</div></div></section>
 <!-- AJUDA -->
 <section class="view" id="v-ajuda"><div class="band"><div class="wrap" style="max-width:760px">
   <h1>Ajuda agora</h1>
@@ -498,7 +533,7 @@ main,.ov{font-size:calc(17px*var(--fs))}
     <button type="button" id="offGo"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span>Baixar tudo</span></button>
   </div>
   <details class="acc"><summary>Sua privacidade<svg class="i v" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div><p>Este app não pede cadastro, login nem dados pessoais. Ele não guarda o que você sente, ora ou qual perda está vivendo. Neste aparelho ficam só os devocionais e os dias que você marcou como concluídos, os favoritos e o tamanho da letra. As trilhas de separação, traição, solidão e depressão não deixam nada gravado no app. Se você enviar um pedido de oração, um testemunho ou uma mensagem, ele vai pelo seu próprio e-mail.</p></div></details>
-  <details class="acc"><summary>Sobre e créditos<svg class="i v" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div><p>Entre Lágrimas não substitui o cuidado pastoral nem o acompanhamento médico.</p><p>Citações nos devocionais: Bíblia Sagrada, Nova Versão Internacional®, NVI®. Copyright © 1993, 2000, 2011 by Biblica, Inc.® Todos os direitos reservados.</p><p style="margin:0">Ícones: <a href="https://lucide.dev/license">Lucide</a>. Letras: Fraunces, Literata e Nunito Sans.</p></div></details>
+  <details class="acc"><summary>Sobre e créditos<svg class="i v" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div><p>Entre Lágrimas acolhe nos primeiros 30 dias. Não substitui o cuidado de um pastor, de um psicólogo, de um terapeuta nem de um médico.</p><p>Citações nos devocionais: Bíblia Sagrada, Nova Versão Internacional®, NVI®. Copyright © 1993, 2000, 2011 by Biblica, Inc.® Todos os direitos reservados.</p><p style="margin:0">Ícones: <a href="https://lucide.dev/license">Lucide</a>. Letras: Fraunces, Literata e Nunito Sans.</p></div></details>
 </div></div></section>
 </main>
 
@@ -549,13 +584,13 @@ const fmt=t=>new Date(t).toLocaleDateString('pt-BR',{day:'numeric',month:'long',
 
 /* ---------- navegação ---------- */
 const ic=(n,c='i')=>`<svg class="${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
-const views=['inicio','perdas','aprender','lamento','trilha','caminho','ajuda','mais','cartas','datas','lembrete','buscar','favoritos','igrejas','apoiar'];
+const views=['inicio','perdas','aprender','lamento','trilha','caminho','ajuda','mais','cartas','datas','lembrete','buscar','favoritos','igrejas','apoiar','continuar'];
 let vNow='';
 // #aprender mostra a lista; #aprender/9 abre o devocional 9 (no celular, em tela própria)
 function route(){
   const [hv,sub]=location.hash.slice(1).split('/'),v=['separacao','traicao','solidao','depressao'].includes(hv)?'caminho':views.includes(hv)&&hv!=='caminho'?hv:'inicio',same=v===vNow;vNow=v;
   views.forEach(x=>{$('v-'+x).classList.toggle('on',x===v);$('v-'+x).classList.toggle('open',x===v&&!!sub&&!!$('v-'+x).querySelector('.det'))});
-  const tab=['trilha','caminho'].includes(v)?'aprender':['inicio','aprender','lamento','ajuda'].includes(v)?v:'mais';document.body.dataset.v=v;
+  const tab=['trilha','caminho','continuar'].includes(v)?'aprender':['inicio','aprender','lamento','ajuda'].includes(v)?v:'mais';document.body.dataset.v=v;
   document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+(v==='caminho'?'trilha':v)));
   document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+tab));
   return{same,sub};
@@ -567,6 +602,7 @@ addEventListener('hashchange',e=>{
   if(sub&&h.startsWith('aprender/'))openLesson(sub-1);
   if(sub&&h.startsWith('trilha/'))openDay(sub-1);
   if(h.startsWith('perdas'))drawLoss();
+  if(v==='continuar'&&/^(trilha|separacao|traicao|solidao|depressao)/.test(old))$('uBack').href='#'+old;
   // ao voltar para a lista, fica onde a pessoa estava
   if(same&&sub&&innerWidth>960){document.querySelector('.view.on .det')?.scrollIntoView({block:'nearest'});return}
   scrollTo(0,!sub&&old.startsWith(h+'/')?pos[h]||0:0);
@@ -824,7 +860,7 @@ function drawTrail(){
   $('trBar').style.width=(d.size/30*100)+'%';
   $('days').innerHTML=DAYS.map((x,i)=>{const w=WEEKS.find(w=>w[0]===i+1);
     return (w?`<div class="wk"><strong>${w[1].split(' · ')[1]}</strong></div>`:'')+`<button type="button" data-i="${i}" class="${d.has(i)?'done':''} ${td===i+1?'today':''}" ${i===dcur?'aria-current="true"':''} aria-label="Dia ${i+1}: ${esc(x.t)}${d.has(i)?', concluído':''}">${d.has(i)?ic('check'):i+1}</button>`}).join('');
-  {const g=td&&!d.has(td-1)?td-1:Math.max(0,DAYS.findIndex((x,i)=>!d.has(i)));$('trGo').href='#trilha/'+(g+1);$('trGo').textContent=(d.size?'Continuar no dia ':'Abrir o dia ')+(g+1);$('trGo').hidden=d.size===30}
+  {const g=td&&!d.has(td-1)?td-1:Math.max(0,DAYS.findIndex((x,i)=>!d.has(i)));$('trGo').href='#trilha/'+(g+1);$('trGo').textContent=(d.size?'Continuar no dia ':'Abrir o dia ')+(g+1);if(d.size===30){$('trGo').href='#continuar';$('trGo').textContent='O último passo'}}
   $('trStartBox').innerHTML=trStart()?`<span class="muted" style="font-size:14px">Você começou em ${esc(fmt(new Date(trStart().day+'T12:00')))}. <button type="button" class="ghost" id="trReset" style="min-height:36px;padding:4px 12px;font-size:14px">Recomeçar a contagem</button></span>`
     :`<button type="button" class="ghost" id="trBegin">Marcar hoje como o dia 1</button><br><span class="muted" style="font-size:14px">O app vai mostrar qual é o dia de hoje na trilha.</span>`;
   drawDay();
@@ -842,7 +878,7 @@ function drawDay(){
   <p class="pray"><strong>Ore comigo</strong>${esc(x.o)}</p>
   <div class="acts">
    <button type="button" id="dayDone" ${done?'class="ghost"':''}>${done?'Dia concluído':'Concluir o dia'}</button>
-   ${i<29?'<button type="button" class="ghost" id="dayNext">Próximo dia</button>':''}</div><div class="mini">${acoes('trilha/'+(i+1))}</div><p class="dica">Toque nos lados da tela para passar</p>`;
+   ${i<29?'<button type="button" class="ghost" id="dayNext">Próximo dia</button>':'<a class="btnl gh" href="#continuar">O último passo</a>'}</div><div class="mini">${acoes('trilha/'+(i+1))}</div><p class="dica">Toque nos lados da tela para passar</p>`;
   const src=trilhaMp3(i+1);
   if(dayAud.dataset.src!==src){dayAud.pause();dayAud.dataset.src=src;dayAud.src=src}
   $('dayListen').appendChild(dayPl);
@@ -990,7 +1026,7 @@ function drawCam(){
   <div class="step"><strong>Passo de hoje</strong><p>${tel(esc(x.a))}</p></div>
   <div class="q"><strong>Para pensar diante de Deus</strong><p>${esc(x.q)}</p></div>
   <p class="pray"><strong>Ore comigo</strong>${esc(x.o)}</p>
-  <div class="acts"><button type="button" id="cDone" ${done?'class="ghost"':''}>${done?'Dia concluído':'Concluir o dia'}</button>${i<C.d.length-1?'<button type="button" class="ghost" id="cNext">Próximo dia</button>':'<a class="btnl gh" href="#aprender">Ver os devocionais</a>'}</div>${C.risco?'<p class="small muted" style="margin-top:20px;font-family:inherit">Pensa em morrer? Ligue <a href="tel:192">192 (SAMU)</a> agora e chame alguém. <a href="#ajuda">Mais ajuda</a></p>':''}<p class="dica">Toque nos lados da tela para passar</p>`;
+  <div class="acts"><button type="button" id="cDone" ${done?'class="ghost"':''}>${done?'Dia concluído':'Concluir o dia'}</button>${i<C.d.length-1?'<button type="button" class="ghost" id="cNext">Próximo dia</button>':'<a class="btnl gh" href="#continuar">O último passo</a>'}</div>${C.risco?'<p class="small muted" style="margin-top:20px;font-family:inherit">Pensa em morrer? Ligue <a href="tel:192">192 (SAMU)</a> agora e chame alguém. <a href="#ajuda">Mais ajuda</a></p>':''}<p class="dica">Toque nos lados da tela para passar</p>`;
   const src=camMp3(ctr,i+1);
   if(camAud.dataset.src!==src){camAud.pause();camAud.dataset.src=src;camAud.src=src}
   $('cListen').appendChild(camPl);
@@ -1068,6 +1104,7 @@ function indice(){
   p('Noites sem dormir','Oração, versículos e um som suave','#noite','moon','insônia dormir sono madrugada');
   p('Orar','Uma oração em quatro passos','#lamento','hand-heart','oração lamento pedido');
   p('Para igrejas','Roteiro de 8 encontros','#igrejas','users','grupo líder pastor encontro');
+  p('Você não precisa seguir sozinho','Quem pode ajudar, e como entregar a vida a Jesus','#continuar','users','psicólogo psiquiatra terapeuta psicanalista terapia tratamento pastor igreja CAPS SUS conversão evangelho salvação aceitar entregar a vida a Jesus último passo');
   p('Como apoiar este projeto','Orando, compartilhando ou contribuindo','#apoiar','hand-heart','apoio ajudar o projeto doar doação oferta contribuir compartilhar financeiro');
   p('Pedido de oração e testemunho','Escreva para nós','#mais','mail','pedido oração testemunho contato e-mail email');
   return o;
