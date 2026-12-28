@@ -10,7 +10,7 @@ Um espaço cristão para acolher quem chora e ensinar sobre o luto à luz da Bí
 - **Orar**: roteiro de lamento inspirado nos Salmos. Sem campos para escrever.
 - **Toque como nos stories** (no celular): em Orar, nos devocionais e nos 30 dias, tocar à esquerda volta e à direita avança. Vale também no vídeo em tela cheia.
 - **30 dias**: um passo por dia, em texto e áudio.
-- **Trilhas de separação e de traição**: 30 dias cada, em texto (ainda sem áudio).
+- **Trilhas de separação, traição, solidão e depressão**: 30 dias cada, em texto (ainda sem áudio).
 - **Depois dos 30 dias**: mensagens para 2, 3, 6 e 12 meses, com aviso na tela Hoje e, se a pessoa quiser, na agenda.
 - **Datas difíceis**: aniversários, Natal, Dia das Mães e outros. Aviso na tela Hoje uma semana antes.
 - **Lembrete diário**: cria um evento na agenda do celular, com o título neutro "Um momento de calma".
@@ -24,7 +24,7 @@ Citações nos devocionais: Nova Versão Internacional (NVI). Ícones: Lucide (I
 
 ## Privacidade
 
-Sem login e sem cadastro. O app guarda, só no aparelho, os devocionais e dias concluídos, os favoritos, as datas que a pessoa incluir (dia e tipo, sem nomes) e o tamanho da letra. Não guarda o que a pessoa sente, ora ou qual perda está vivendo. Como as trilhas de separação e de traição revelam a perda, o progresso delas só é guardado se a pessoa ligar essa opção.
+Sem login e sem cadastro. O app guarda, só no aparelho, os devocionais e dias concluídos da trilha de luto, os favoritos e o tamanho da letra. Nunca grava nem envia o que a pessoa sente, ora ou qual dor está vivendo. O progresso das trilhas de separação, traição, solidão e depressão existe só enquanto o app está aberto, e as datas pessoais vão direto para a agenda do celular. Os áudios dessas trilhas devem ter nomes de arquivo neutros.
 
 ## Como funciona
 
