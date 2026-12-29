@@ -9,7 +9,7 @@
 - Nunca dizer que a dor ou a doença é castigo ou falta de fé, nem "tudo acontece por um motivo". Lamentar é fé. Acolher antes de explicar.
 - Orar e tratar andam juntos: nunca sugerir parar remédio ou tratamento.
 - Sem velas, cartas ou fala aos mortos, "virou anjo", imagens de Jesus ou de rostos. Bíblia na NVI. Não atribuir frase a um autor sem conferir a fonte.
-- Não indicar o CVV nem serviços de outra religião. Emergência: 192 e 190.
+- CVV (188): indicar só na página Ajuda, depois do 192 e do 190. Não indicar serviços de outra religião. Emergência: 192 e 190.
 - Nunca escrever só "procure um médico": a dor não é uma doença. Dizer "procure ajuda profissional, de um psicólogo, terapeuta ou psiquiatra, e também um pastor para orientar você".
 
 ## Privacidade
