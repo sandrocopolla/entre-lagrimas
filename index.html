@@ -256,7 +256,13 @@ main,.ov{font-size:calc(17px*var(--fs))}
 .menu mark{background:var(--peach);color:var(--peachink);border-radius:4px}
 @media(max-width:400px){header.top .wrap{padding-inline:14px}.sosbtn{padding:8px 13px;font-size:14.5px}.logo{font-size:18.5px;gap:7px}}
 @media(max-width:360px){.logo{font-size:17px}.form{grid-template-columns:1fr}}
-@media print{header.top,#tabs,footer,.naoimp,.acc summary .i{display:none!important}body{padding:0;background:#fff;color:#000}.band{padding:0}.acc>div{padding-bottom:12px}h1,h2{break-after:avoid}}
+/* privacidade */
+#pvAviso{position:fixed;z-index:7;left:12px;right:12px;bottom:12px;max-width:600px;margin:auto;background:var(--card);border-radius:22px;padding:18px 20px;box-shadow:0 10px 40px #0005,0 0 0 1px var(--line);max-height:62vh;overflow-y:auto;font-size:calc(15.5px*var(--fs));line-height:1.45}
+#pvAviso[hidden]{display:none}#pvAviso h2{font-size:calc(20px*var(--fs));margin:0 0 6px}#pvAviso p{margin:0 0 10px}#pvAviso .acts{margin:12px 0 0;gap:8px}#pvAviso button{padding:10px 16px;min-height:48px;flex:1 1 auto}
+@media(max-width:960px){#pvAviso{bottom:calc(76px + env(safe-area-inset-bottom))}}
+#pvMail{border:0;border-radius:24px;padding:24px;max-width:min(520px,calc(100vw - 24px));background:var(--card);color:var(--ink);font-size:calc(16.5px*var(--fs));line-height:1.5}#pvMail::backdrop{background:#0d120aa6}#pvMail h2{margin-top:0}#pvMail .acts>*{flex:1 1 auto}
+#v-privacidade .card{margin:0 0 20px}#v-privacidade .card>:last-child{margin-bottom:0}#v-privacidade ul{margin:0 0 14px;padding-left:22px}#v-privacidade li{margin:0 0 8px}
+@media print{#pvAviso,header.top,#tabs,footer,.naoimp,.acc summary .i{display:none!important}body{padding:0;background:#fff;color:#000}.band{padding:0}.acc>div{padding-bottom:12px}h1,h2{break-after:avoid}}
 </style>
 </head>
 <body>
@@ -427,7 +433,7 @@ main,.ov{font-size:calc(17px*var(--fs))}
 </div></div></section>
 <section class="view" id="v-favoritos"><div class="band"><div class="wrap" style="max-width:760px">
   <h1>Favoritos</h1>
-  <p class="intro">O que você marcou com o coração. Fica só neste aparelho.</p><div id="favs"></div>
+  <p class="intro">O que você marcou com o coração. Só fica guardado, neste aparelho, se você aceitou em <a href="#privacidade">Privacidade</a>.</p><div id="favs"></div>
 </div></div></section>
 <section class="view" id="v-igrejas"><div class="band"><div class="wrap" style="max-width:760px">
   <h1>Para igrejas</h1>
@@ -533,8 +539,54 @@ A quem mais eu iria? Só tu tens as palavras de vida eterna. Amém.</p>
     <div class="prog" id="offP" hidden><span id="offBar" style="width:0"></span></div>
     <button type="button" id="offGo"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span>Baixar tudo</span></button>
   </div>
-  <details class="acc"><summary>Sua privacidade<svg class="i v" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div><p>Este app não pede cadastro, login nem dados pessoais. Ele não guarda o que você sente, ora ou qual perda está vivendo. Neste aparelho ficam só os devocionais e os dias que você marcou como concluídos, os favoritos e o tamanho da letra. As trilhas de separação, traição, solidão e depressão não deixam nada gravado no app. Se você enviar um pedido de oração, um testemunho ou uma mensagem, ele vai pelo seu próprio e-mail.</p></div></details>
+  <div class="menu"><a href="#privacidade"><span class="o"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span><strong>Privacidade</strong>Política de Privacidade e suas escolhas</span><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></div>
   <details class="acc"><summary>Sobre e créditos<svg class="i v" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div><p>Entre Lágrimas acolhe nos primeiros 30 dias. Não substitui o cuidado de um pastor, de um psicólogo, de um terapeuta nem de um psiquiatra.</p><p>Citações nos devocionais: Bíblia Sagrada, Nova Versão Internacional®, NVI®. Copyright © 1993, 2000, 2011 by Biblica, Inc.® Todos os direitos reservados.</p><p style="margin:0">Ícones: <a href="https://lucide.dev/license">Lucide</a>. Letras: Fraunces, Literata e Nunito Sans.</p></div></details>
+</div></div></section>
+<!-- PRIVACIDADE -->
+<section class="view" id="v-privacidade"><div class="band"><div class="wrap" style="max-width:760px">
+  <h1>Política de Privacidade</h1>
+  <p class="intro">O que você vive é seu. Aqui explicamos, com palavras simples, o que o app guarda, o que ele não guarda e o que você pode pedir.</p>
+  <p class="muted">Versão 1, de 29 de dezembro de 2026. Segue a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).</p>
+  <div class="card naoimp"><h2>Sua escolha</h2><p id="pvEstado" role="status"></p>
+    <div class="acts"><button type="button" id="pvSim2">Aceito guardar</button><button type="button" class="ghost" id="pvNao2">Não guardar</button></div>
+    <p class="muted small" style="margin:18px 0 10px">Você também pode apagar tudo o que o app deixou neste aparelho, inclusive os vídeos e os áudios baixados.</p>
+    <button type="button" class="ghost" id="pvApaga">Apagar tudo deste aparelho</button></div>
+  <div class="card"><h2>Em resumo</h2><ul>
+    <li>Não há cadastro, login, anúncios, cookies nem ferramentas que acompanham o que você faz.</li>
+    <li>O app não grava nem envia o que você sente, ora ou qual perda está vivendo.</li>
+    <li>Suas marcações só ficam neste aparelho, e só se você aceitar.</li>
+    <li>Só recebemos o que você decidir nos escrever por e-mail.</li></ul></div>
+  <h2>1. Quem cuida dos dados</h2>
+  <p>Os responsáveis pelo projeto Entre Lágrimas, um projeto voluntário que não visa lucro. Para qualquer assunto de privacidade, escreva para hoopterapia@gmail.com.</p>
+  <h2>2. O que fica no seu aparelho</h2>
+  <p>Se você aceitar, o app guarda:</p><ul>
+    <li>os devocionais e os dias da trilha de luto que você concluiu, com a data em que os marcou;</li>
+    <li>o dia em que você começou essa trilha;</li>
+    <li>os seus favoritos e o tamanho da letra.</li></ul>
+  <p>Isso serve para você continuar de onde parou. Fica só no aparelho, e nós não temos acesso. Quem usar o mesmo aparelho pode ver. Se você não aceitar, tudo funciona do mesmo jeito, mas as marcações somem quando o app é fechado.</p>
+  <p>Em qualquer caso, ficam no aparelho a sua escolha sobre a privacidade e cópias dos textos, imagens e áudios do app, para ele abrir sem internet. Os áudios de cada perda e das trilhas de separação, traição, solidão e depressão não ficam guardados quando você os ouve. Eles só ficam se você tocar em “Baixar tudo”, junto com todos os outros.</p>
+  <p>O app não guarda mais anotações. Se você escreveu alguma numa versão antiga, ela continua só no aparelho até você apagar, na página <a href="#lamento">Orar</a> ou no botão acima.</p>
+  <h2>3. O que nunca guardamos</h2>
+  <p>A perda que você escolhe, como está o seu coração, o que você busca, o que você ora, as datas difíceis e o seu progresso nas trilhas de separação, traição, solidão e depressão. O navegador pode manter o próprio histórico das páginas abertas, e você pode apagá-lo nas configurações dele.</p>
+  <h2>4. Quando você nos escreve</h2>
+  <p>Ao enviar um pedido de oração, um testemunho ou outra mensagem, recebemos o seu endereço de e-mail, o nome que aparece nele e o que você contar. Pode haver ali informações sobre a sua fé ou a sua saúde, que a lei chama de dados sensíveis. Por isso, pedimos a sua autorização antes de abrir o e-mail.</p><ul>
+    <li><strong>Para que usamos:</strong> ler, responder e orar por você. Nada além disso.</li>
+    <li><strong>Com quem dividimos:</strong> com ninguém fora do projeto. Não vendemos nem cedemos dados. A exceção é uma obrigação da lei ou um risco à vida.</li>
+    <li><strong>Testemunhos:</strong> só publicamos se você autorizar à parte, por escrito.</li>
+    <li><strong>Por quanto tempo:</strong> só enquanto for necessário para responder e orar por você, ou até você pedir para apagar.</li>
+    <li><strong>Outras pessoas:</strong> se falar de alguém, não diga o nome nem algo que a identifique.</li></ul>
+  <h2>5. Serviços de outras empresas</h2><ul>
+    <li><strong>GitHub:</strong> hospeda o app. Como todo site, ele recebe o endereço de internet (IP) de quem acessa, e pode registrá-lo por segurança.</li>
+    <li><strong>Google:</strong> o nosso e-mail é do Gmail. Se você escolher “Pôr na Agenda Google”, o lembrete vai para a sua conta, com o título “Um momento de calma”.</li>
+    <li><strong>WhatsApp e outros apps:</strong> só entram se você tocar em “Compartilhar”, e recebem apenas o conteúdo que você escolheu enviar.</li></ul>
+  <p>Essas empresas podem tratar dados fora do Brasil e têm as suas próprias políticas de privacidade.</p>
+  <h2>6. Os seus direitos</h2>
+  <p>Você pode, de graça e a qualquer momento, perguntar se temos dados seus, pedir para ver, receber uma cópia, corrigir ou apagar, saber com quem foram divididos e retirar a sua autorização. Retirar a autorização não desfaz o que já foi feito antes. É só escrever para hoopterapia@gmail.com.</p>
+  <p>Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+  <h2>7. Crianças e adolescentes</h2>
+  <p>Se você tem menos de 18 anos, peça a um adulto de confiança que escreva com você. Se alguém está machucando você, não espere: ligue <a href="tel:100">100</a> ou, se há perigo agora, <a href="tel:190">190</a>.</p>
+  <h2>8. Mudanças nesta política</h2>
+  <p>Se algo importante mudar, a nova versão ficará nesta página, e o app pedirá a sua escolha de novo.</p>
 </div></div></section>
 </main>
 
@@ -570,7 +622,21 @@ A quem mais eu iria? Só tu tens as palavras de vida eterna. Amém.</p>
   <p class="help" id="ntHelp">Algo não sai da cabeça? <a href="#lamento">Entregue a Deus em oração</a>. Se a noite pesar demais, acorde alguém de confiança. Você não vai incomodar.</p>
 </div>
 
-<footer>Em emergência, ligue <a href="tel:192">192 (SAMU)</a> ou <a href="tel:190">190 (Polícia)</a>.</footer>
+<section id="pvAviso" aria-labelledby="pvT" hidden>
+  <h2 id="pvT">Sua privacidade</h2>
+  <p>Podemos guardar <strong>neste aparelho</strong> os dias que você concluiu, os seus favoritos e o tamanho da letra? Nada disso é enviado para nós.</p>
+  <p id="pvTem" hidden>Se você não aceitar, as marcações que já existem aqui serão apagadas.</p>
+  <a href="#privacidade">Ler a Política de Privacidade</a>
+  <div class="acts"><button type="button" id="pvSim">Aceito</button><button type="button" id="pvNao">Não guardar</button></div>
+</section>
+<dialog id="pvMail" aria-labelledby="pvMT">
+  <h2 id="pvMT">Antes de escrever</h2>
+  <p>A sua mensagem pode falar da sua fé, da sua saúde ou da sua dor. Você autoriza os responsáveis pelo Entre Lágrimas a usar o que você escrever e o seu e-mail só para ler, responder e orar por você?</p>
+  <p class="muted small">Você pode retirar a autorização e pedir para apagar quando quiser. <a href="#privacidade" id="pvML">Política de Privacidade</a></p>
+  <div class="acts"><a class="btnl" id="pvMS" href="#">Autorizo e quero escrever</a><button type="button" class="ghost" id="pvMN">Agora não</button></div>
+</dialog>
+
+<footer>Em emergência, ligue <a href="tel:192">192 (SAMU)</a> ou <a href="tel:190">190 (Polícia)</a>.<br><a href="#privacidade">Política de Privacidade</a></footer>
 
 <script>
 {
@@ -585,7 +651,7 @@ const fmt=t=>new Date(t).toLocaleDateString('pt-BR',{day:'numeric',month:'long',
 
 /* ---------- navegação ---------- */
 const ic=(n,c='i')=>`<svg class="${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
-const views=['inicio','perdas','aprender','lamento','trilha','caminho','ajuda','mais','cartas','datas','lembrete','buscar','favoritos','igrejas','apoiar','continuar'];
+const views=['inicio','perdas','aprender','lamento','trilha','caminho','ajuda','mais','cartas','datas','lembrete','buscar','favoritos','igrejas','apoiar','continuar','privacidade'];
 let vNow='';
 // #aprender mostra a lista; #aprender/9 abre o devocional 9 (no celular, em tela própria)
 function route(){
@@ -594,6 +660,7 @@ function route(){
   const tab=['trilha','caminho','continuar'].includes(v)?'aprender':['inicio','aprender','lamento','ajuda'].includes(v)?v:'mais';document.body.dataset.v=v;
   document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+(v==='caminho'?'trilha':v)));
   document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+tab));
+  pvMostra();
   return{same,sub};
 }
 const pos={};
@@ -624,13 +691,51 @@ function player(au,label){
   ['play','pause','timeupdate','loadedmetadata','emptied','ended'].forEach(x=>au.addEventListener(x,ui));ui();return el;
 }
 
+/* ---------- escolha de privacidade ---------- */
+// 'sim-1' ou 'nao-1'. O número é a versão da política: ao mudar algo importante nela, aumente PV para perguntar de novo.
+// Sem escolha, nada novo é gravado. O aviso não bloqueia a tela: quem está em crise chega ao Respire e à Ajuda sem responder.
+const PV='1',PK='el-privacidade';let cons='';
+try{const c=localStorage.getItem(PK)||'';if(c==='sim-'+PV||c==='nao-'+PV)cons=c.slice(0,3)}catch(e){}
+function pvMostra(){
+  $('pvAviso').hidden=!!cons||['ajuda','privacidade'].includes(vNow);
+  document.body.style.paddingBottom='';if(!$('pvAviso').hidden)document.body.style.paddingBottom=parseFloat(getComputedStyle(document.body).paddingBottom)+$('pvAviso').offsetHeight+12+'px';
+  $('pvEstado').textContent=cons==='sim'?'Você aceitou guardar as suas marcações neste aparelho.':cons==='nao'?'Você escolheu não guardar as suas marcações.':'Você ainda não escolheu. Por enquanto, nada novo é guardado.';
+}
+function pvEscolhe(c){
+  cons=c;
+  try{localStorage.setItem(PK,c+'-'+PV);if(c==='sim')localStorage.setItem('el-letra',document.documentElement.style.getPropertyValue('--fs')||'1');else localStorage.removeItem('el-letra')}catch(e){}
+  save();pvMostra();
+}
+$('pvSim').onclick=$('pvSim2').onclick=()=>pvEscolhe('sim');
+$('pvNao').onclick=()=>pvEscolhe('nao');
+$('pvNao2').onclick=()=>{if(cons==='nao'||!entries.some(e=>!NOTA(e))||confirm('As marcações guardadas neste aparelho serão apagadas. Continuar?'))pvEscolhe('nao')};
+$('pvApaga').onclick=async()=>{
+  if(!confirm('Apagar deste aparelho as marcações, os favoritos, as anotações antigas e os vídeos e áudios baixados? Não dá para desfazer.'))return;
+  try{[LS,PK,'el-letra','consolo-rascunho'].forEach(k=>localStorage.removeItem(k))}catch(e){}
+  try{await caches.delete('el-midia-1')}catch(e){}
+  location.hash='inicio';location.reload();
+};
+// e-mail: autorização antes de escrever; ela também vai escrita no fim da mensagem
+const pvM=$('pvMail');
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="mailto:"]');if(!a||a.id==='pvMS'||!pvM.showModal)return;
+  e.preventDefault();
+  $('pvMS').href=a.getAttribute('href')+'&body='+encodeURIComponent('\r\n\r\n\r\n---\r\nLi a Política de Privacidade (versão '+PV+') e autorizo os responsáveis pelo Entre Lágrimas a usar esta mensagem e o meu e-mail, inclusive o que eu contar sobre a minha fé e a minha saúde, só para ler, responder e orar por mim.');
+  pvM.showModal();
+});
+$('pvMS').onclick=()=>setTimeout(()=>pvM.close());$('pvMN').onclick=$('pvML').onclick=()=>pvM.close();
+
 /* ---------- progresso, só neste aparelho ---------- */
 // Guarda apenas quais devocionais e dias foram concluídos. Nada do que a pessoa sente, ora ou vive.
 const LS='consolo-entries';let entries=[];
 try{entries=JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){}
-const save=()=>{try{localStorage.setItem(LS,JSON.stringify(entries))}catch(e){}};
+// anotações de versões antigas: só a própria pessoa apaga
+const NOTA=e=>['lament','answer','mood'].includes(e.type),antes=new Set(entries.map(e=>e.id));
+const save=()=>{const l=cons==='sim'?entries:entries.filter(e=>cons==='nao'?NOTA(e):antes.has(e.id));
+  try{l.length?localStorage.setItem(LS,JSON.stringify(l)):localStorage.removeItem(LS)}catch(e){}};
 // versões antigas guardavam a perda escolhida, os humores e um rascunho
 {const n=entries.length;entries=entries.filter(e=>e.type!=='loss'&&!(e.type==='mood'&&!e.note));if(entries.length!==n)save();try{localStorage.removeItem('consolo-rascunho')}catch(e){}}
+$('pvTem').hidden=!entries.some(e=>!NOTA(e));
 function put(e){entries=entries.filter(x=>x.id!==e.id).concat(e);save();render()}
 function del(id){entries=entries.filter(x=>x.id!==id);save();render()}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;
@@ -1111,6 +1216,7 @@ function indice(){
   p('Para igrejas','Roteiro de 8 encontros','#igrejas','users','grupo líder pastor encontro');
   p('Você não precisa seguir sozinho','Quem pode ajudar, e como entregar a vida a Jesus','#continuar','users','psicólogo psiquiatra terapeuta psicanalista terapia tratamento pastor igreja CAPS SUS conversão evangelho salvação aceitar entregar a vida a Jesus último passo');
   p('Como apoiar este projeto','Orando, compartilhando ou contribuindo','#apoiar','hand-heart','apoio ajudar o projeto doar doação oferta contribuir compartilhar financeiro');
+  p('Política de Privacidade','O que o app guarda e as suas escolhas','#privacidade','check','LGPD dados pessoais apagar consentimento aceite');
   p('Pedido de oração e testemunho','Escreva para nós','#mais','mail','pedido oração testemunho contato e-mail email');
   return o;
 }
@@ -1136,7 +1242,7 @@ $('bSug').onclick=e=>{const b=e.target.closest('button');if(b){$('bQ').value=b.t
 /* ---------- letra ---------- */
 function letra(v){document.documentElement.style.setProperty('--fs',v);[...$('letra').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)))}
 {let v='1';try{v=localStorage.getItem('el-letra')||'1'}catch(e){}letra(['1','1.15','1.3'].includes(v)?v:'1')}
-$('letra').onclick=e=>{const b=e.target.closest('button');if(b){letra(b.dataset.v);try{localStorage.setItem('el-letra',b.dataset.v)}catch(x){}}};
+$('letra').onclick=e=>{const b=e.target.closest('button');if(b){letra(b.dataset.v);if(cons==='sim')try{localStorage.setItem('el-letra',b.dataset.v)}catch(x){}}};
 
 /* ---------- igrejas ---------- */
 const ENC=[{"t": "Jesus chorou", "d": [1], "l": "João 11.17-37", "q": ["O que chamou a sua atenção na atitude de Jesus?", "Que frases você ouviu que tornaram mais difícil chorar?"]}, {"t": "Lamentar também é orar", "d": [2, 16], "l": "Salmo 13; Romanos 8.26-27", "q": ["O que mais custa dizer a Deus?", "Como o salmo caminha da pergunta até a confiança?"]}, {"t": "Perguntas sem resposta", "d": [3, 17], "l": "Romanos 8.28-39; Marcos 9.14-27", "q": ["Que pergunta acompanha você desde a perda?", "Que verdade desse texto você consegue segurar hoje?"]}, {"t": "Culpa e raiva", "d": [11, 12], "l": "Salmo 103.8-14; Efésios 4.26-27", "q": ["Existe algum “e se...” que volta sempre?", "Onde a raiva tem aparecido?"]}, {"t": "O corpo e o cansaço", "d": [10, 15], "l": "1 Reis 19.1-8; Mateus 6.25-34", "q": ["O que mudou no seu sono e na sua rotina?", "Que ajuda prática faria diferença nesta semana?"]}, {"t": "A nossa esperança", "d": [4, 5], "l": "1 Tessalonicenses 4.13-18; 2 Coríntios 5.1-8", "q": ["O que a ressurreição de Cristo muda no nosso choro?", "Que dúvidas você gostaria de conversar com o pastor?"]}, {"t": "Ondas e datas", "d": [7, 18], "l": "Eclesiastes 3.1-8; Lamentações 3.19-26", "q": ["Qual é a próxima data difícil?", "Com quem você quer passar esse dia?"]}, {"t": "Não caminhar só", "d": [6, 8], "l": "2 Coríntios 1.3-7; Romanos 12.9-15", "q": ["Onde você percebeu o cuidado de Deus neste grupo?", "Como vamos continuar perto uns dos outros?"]}],ck=a=>a.map(t=>`<div>${ic('check')}${esc(t)}</div>`).join('');

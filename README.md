@@ -26,7 +26,9 @@ Citações nos devocionais: Nova Versão Internacional (NVI). Ícones: Lucide (I
 
 ## Privacidade
 
-Sem login e sem cadastro. O app guarda, só no aparelho, os devocionais e dias concluídos da trilha de luto, os favoritos e o tamanho da letra. Nunca grava nem envia o que a pessoa sente, ora ou qual dor está vivendo. O progresso das trilhas de separação, traição, solidão e depressão existe só enquanto o app está aberto, e as datas pessoais vão direto para a agenda do celular. Os áudios dessas trilhas devem ter nomes de arquivo neutros.
+A Política de Privacidade fica em `#privacidade`. Um aviso, que não bloqueia a tela, pede o aceite antes de gravar qualquer marcação, e outro pede autorização antes de abrir o e-mail. Ao mudar algo importante na política, aumente `PV` em `index.html` e a versão e a data no texto, para o app perguntar de novo.
+
+Sem login e sem cadastro. Com o aceite, o app guarda, só no aparelho, os devocionais e dias concluídos da trilha de luto, os favoritos e o tamanho da letra. Nunca grava nem envia o que a pessoa sente, ora ou qual dor está vivendo. O progresso das trilhas de separação, traição, solidão e depressão existe só enquanto o app está aberto, e as datas pessoais vão direto para a agenda do celular. Os áudios dessas trilhas devem ter nomes de arquivo neutros.
 
 ## Como funciona
 
